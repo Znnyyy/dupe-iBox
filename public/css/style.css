@@ -1,0 +1,61 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'SF Pro Display', sans-serif;
+}
+
+/* alert */
+#alert-success,
+#alert-error {
+    height: 3rem;
+    padding: 1.25rem;
+}
+
+/* search bar */
+.search-input-custom {
+    padding-left: 3rem;
+    padding-right: 1rem;
+    border: 0;
+    background: transparent;
+    outline: none;
+    height: 2.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    background-color: #f9fafb;
+}
+
+.search-input-custom:focus {
+    background-color: white;
+    outline: 2px solid rgb(56, 109, 255);
+}
+
+.search-input-custom:hover {
+    background-color: #f3f4f6;
+}
+
+.search-input-custom::placeholder {
+    color: rgb(156 163 175);
+    font-weight: 400;
+}
+
+/* login/signup */
+form {
+    width: 430px;
+}
+
+.put {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    border: 1px solid;
+}
+
+.put::placeholder {
+    color: rgb(124, 130, 141);
+    font-weight: 400;
+}
+
+.py-13 {
+    padding-top: 3.15rem;
+    padding-bottom: 3.15rem;
+}
