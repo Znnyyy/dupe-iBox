@@ -5,9 +5,9 @@
         <div class="flex justify-between m-5">
             <h3 class="font-bold text-4xl">Daftar Product</h3>
             <div>
-                <button
-                    class="text-zinc-700 border border-gray-400 font-medium h-11 rounded-lg w-[110px] transition-all duration-300 cursor-pointer hover:bg-gray-100 me-2">
-                    Export <i class="bi bi-download ms-1"></i></button>
+                <a href="{{ route('admin.products.export') }}"
+                    class="text-zinc-700 border border-gray-400 font-medium py-3 px-4 rounded-lg w-[110px] transition-all duration-300 cursor-pointer hover:bg-gray-100 me-2">
+                    Export <i class="bi bi-download ms-1"></i></a>
                 <a href="{{ route('admin.products.create') }}"
                     class="inline-flex items-center justify-center h-11 bg-blue-600 text-white font-medium rounded-lg w-[140px] transition-all duration-300 cursor-pointer hover:bg-sky-500">
                     + Add Product
@@ -52,14 +52,28 @@
                                         onclick="showDetailModal({{ json_encode($item) }})">
                                         <i class="bi bi-card-heading" style="font-size:1.25rem"></i>
                                     </button>
-                                    
-                                    <button title="Non-aktifkan" class="text-orange-500 text-lg hover:text-orange-700">
-                                        <i class="bi bi-toggle-off" style="font-size:1.25rem"></i>
-                                    </button>
 
-                                    <button title="Hapus Product" class="text-red-600 text-lg hover:text-red-800">
-                                        <i class="bi bi-trash" style="font-size:1.25rem"></i>
-                                    </button>
+                                    @if ($item['actived'] == 1)
+                                        <form action="{{ route('admin.products.deactivate', ['id' => $item['id']]) }}" method="POST">
+                                            @csrf
+                                            @method('PUT')
+                                            <i class="bi bi-toggle-off" style="font-size:1.25rem"></i>
+                                        </form>
+                                    @else
+                                        <form action="{{ route('admin.products.activate', ['id' => $item['id']]) }}" method="POST">
+                                            @csrf
+                                            @method('PUT')
+                                            <i class="bi bi-toggle-on" style="font-size:1.25rem"></i>
+                                        </form>
+                                    @endif
+
+                                    <form action="{{ route('admin.products.delete', ['id' => $item['id']]) }}" method="POST">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" title="Hapus User" class="text-red-600 text-lg hover:text-red-800" onclick="return confirm('Are you sure you want to delete this product?');">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
                                 </div>
                             </td>
                         </tr>
@@ -93,9 +107,6 @@
                     </div>
                 </div>
 
-                <div class="px-6 py-3 bg-gray-50 text-right">
-                    <button onclick="closeDetailModal()" class="px-4 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300">Tutup</button>
-                </div>
             </div>
         </div>
     </div>

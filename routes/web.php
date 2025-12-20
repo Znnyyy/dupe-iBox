@@ -1,9 +1,10 @@
 <?php
 
+use App\Http\Controllers\CheckOutController;
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PromoController;
 use App\Http\Controllers\SpecificationController;
 use App\Http\Controllers\StoreController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
 
@@ -12,6 +13,20 @@ Route::get('/', [ProductController::class, 'home'])->name('home');
 Route::get('/specific/detail/{id}', [ProductController::class, 'detail'])->name('product.details');
 
 Route::get('/auth/logout', [userController::class, 'logout'])->name('logout');
+
+Route::middleware('isUser')->prefix('/user')->name('user.')->group(function () {
+
+    Route::get('/cart', [ProductController::class, 'showCart'])->name('cart.index');
+    Route::post('/cart/add', [ProductController::class, 'addToCart'])->name('cart.add');
+    Route::post('/cart/update/{itemId}', [ProductController::class, 'updateQuantity'])->name('cart.update-quantity');
+    Route::post('/cart/remove/{itemId}', [ProductController::class, 'removeItem'])->name('cart.remove-item');
+
+    Route::prefix('/checkouts')->name('checkouts.')->group(function () {
+        Route::post('/', [CheckOutController::class, 'store'])->name('store');
+        Route::get('/{checkOutId}/order', [CheckOutController::class, 'orderPage'])->name('order');
+        Route::get('/{checkOutId}/summary', [CheckOutController::class, 'summaryPage'])->name('summary');
+    });
+});
 
 Route::middleware('isGuest')->group(function () {
     // hanya user yang belum login (guest) bisa akses signup & login
@@ -41,6 +56,12 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::get('/edit/{id}', [ProductController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [ProductController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [ProductController::class, 'destroy'])->name('delete');
+        Route::put('/deactivate/{id}', [ProductController::class, 'deactivate'])->name('deactivate');
+        Route::put('/activate/{id}', [ProductController::class, 'activate'])->name('activate');
+        Route::get('/trash', [ProductController::class, 'trash'])->name('trash');
+        Route::patch('/restore/{id}', [ProductController::class, 'restore'])->name('restore');
+        Route::delete('/delete-permanent/{id}', [ProductController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::get('/export', [ProductController::class, 'export'])->name('export');
     });
 
     Route::prefix('/stores')->name('stores.')->group(function () {
@@ -50,6 +71,10 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::get('/edit/{id}', [StoreController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [StoreController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [StoreController::class, 'destroy'])->name('delete');
+        Route::get('/trash', [StoreController::class, 'trash'])->name('trash');
+        Route::patch('/restore/{id}', [StoreController::class, 'restore'])->name('restore');
+        Route::delete('/delete-permanent/{id}', [StoreController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::get('/export', [StoreController::class, 'export'])->name('export');
     });
 
     Route::prefix('/staffs')->name('staffs.')->group(function () {
@@ -59,6 +84,10 @@ Route::middleware('isAdmin')->prefix('/admin')->name('admin.')->group(function (
         Route::get('/edit/{id}', [UserController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [UserController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [UserController::class, 'destroy'])->name('delete');
+        Route::get('/trash', [UserController::class, 'trash'])->name('trash');
+        Route::patch('/restore/{id}', [UserController::class, 'restore'])->name('restore');
+        Route::delete('/delete-permanent/{id}', [UserController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::get('/export', [UserController::class, 'export'])->name('export');
     });
 });
 
@@ -75,6 +104,10 @@ Route::middleware('isStaff')->prefix('/staff')->name('staff.')->group(function (
         Route::get('/edit/{id}', [SpecificationController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [SpecificationController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [SpecificationController::class, 'destroy'])->name('delete');
+        Route::get('/trash', [SpecificationController::class, 'trash'])->name('trash');
+        Route::patch('/restore/{id}', [SpecificationController::class, 'restore'])->name('restore');
+        Route::delete('/delete-permanent/{id}', [SpecificationController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::get('/export', [SpecificationController::class, 'export'])->name('export');
     });
 
     Route::prefix('/promos')->name('promos.')->group(function () {
@@ -84,5 +117,9 @@ Route::middleware('isStaff')->prefix('/staff')->name('staff.')->group(function (
         Route::get('/edit/{id}', [PromoController::class, 'edit'])->name('edit');
         Route::put('/update/{id}', [PromoController::class, 'update'])->name('update');
         Route::delete('/delete/{id}', [PromoController::class, 'destroy'])->name('delete');
+        Route::get('/trash', [PromoController::class, 'trash'])->name('trash');
+        Route::patch('/restore/{id}', [PromoController::class, 'restore'])->name('restore');
+        Route::delete('/delete-permanent/{id}', [PromoController::class, 'deletePermanent'])->name('delete_permanent');
+        Route::get('/export', [PromoController::class, 'export'])->name('export');
     });
 });

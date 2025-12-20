@@ -60,24 +60,33 @@ class StoreController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Store $store)
+   public function edit($id)
     {
-        //
+        $stores = Store::findOrFail($id);
+        return view('admin.store.edit', compact('stores'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Store $store)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'name' => 'required|string|max:255|unique:stores,name,' . $id,
+            'location' => 'required|string',
+        ]);
+
+        $store = Store::findOrFail($id);
+
+        $store->update([
+            'name' => $request->name,
+            'location' => $request->location,
+        ]);
+
+        return redirect()->route('admin.stores.index')->with('success', 'Data toko berhasil diperbarui.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Store $store)
+    public function destroy($id)
     {
-        //
+        $store = Store::findOrFail($id);
+        $store->delete();
+        return redirect()->route('admin.stores.index')->with('success', 'Toko berhasil dihapus.');
     }
 }

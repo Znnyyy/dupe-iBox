@@ -145,22 +145,78 @@ class UserController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $staffs = User::find($id);
+        return view('admin.staff.edit', compact('staffs'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'password' => 'nullable|min:8'
+        ], [
+            'name.required' => 'Nama wajib diisi',
+            'email.required' => 'Email wajib diisi',
+            'email.email' => 'Email tidak valid',
+            'password.min' => 'Password minimal 8 karakter'
+        ]);
+
+        // siapkan data yang akan diupdate
+        $data = [
+            'name' => $request->name,
+            'email' => $request->email,
+        ];
+
+        // hanya update password kalau ada isian
+        if ($request->filled('password')) {
+            $data['password'] = Hash::make($request->password);
+        }
+
+        $updateData = User::where('id', $id)->update($data);
+
+        if ($updateData) {
+            return redirect()->route('admin.staffs.index')->with('success', 'Berhasil mengupdate data');
+        } else {
+            return redirect()->back()->with('error', 'Gagal, silahkan coba lagi');
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy($id)
     {
-        //
+        User::where('id', $id)->delete();
+        return redirect()->route('admin.staffs.index')->with('success', 'Berhasil menghapus data!');
+    }
+
+        public function trash()
+    {
+        $staffTrash = User::onlyTrashed()->get();
+        return view('admin.staff.trash', compact('staffTrash'));
+    }
+
+    public function restore($id)
+    {
+        $staff = User::onlyTrashed()->find($id);
+        $staff->restore();
+        return redirect()->route('admin.staffs.index')->with('success', 'Staff Berhasil Dipulihkan');
+    }
+
+    public function deletePermanent($id)
+    {
+        $staff = User::onlyTrashed()->find($id);
+        $staff->forceDelete();
+        return redirect()->back()->with('success', 'Staff Berhasil Dihapus Seutuhnya');
+    }
+
+    public function export()
+    {
+        $fileName = 'staffs.xlsx';
+        return Excel::download(new UserExport, $fileName);
     }
 }

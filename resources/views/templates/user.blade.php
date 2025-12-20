@@ -11,6 +11,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -45,7 +46,7 @@
                 <div class="flex flex-row items-center justify-start gap-4">
                     @if (Auth::check())
                         <a href="{{ route('logout') }}"
-                            class="account-btn transition-all duration-300 cursor-pointer hover:scale-125">
+                            class="account-btn transition-all duration-300 cursor-pointer hover:scale-[1.1  ]">
                             <i class="bi bi-person" style="font-size: 1.50rem;"></i>
                         </a>
                     @else
@@ -56,9 +57,9 @@
                     @endif
 
                     <div class="cart-wrapper">
-                        <button class="cart-btn">
+                        <a href="{{ route('user.cart.index') }}" class="cart-btn">
                             <i class="bi bi-bag" style="font-size: 1.25rem"></i>
-                        </button>
+                        </a>
                         <div class="cart-panel">
                             <!-- Cart Content -->
                         </div>
@@ -69,24 +70,9 @@
             <!-- Navigation -->
             <div class="flex flex-row items-center justify-between w-full">
                 <ul class="flex flex-row items-center justify-between w-full text-zinc-600">
-                    <li class="relative">
-                        <button type="button" aria-controls="dropdown-mac"
-                            class="transition-all duration-300 hover:underline focus:underline underline-offset-4 "
-                            data-collapse-toggle="dropdown-mac">Mac</button>
-
-                        <ul id="dropdown-mac"
-                            class="absolute z-10 hidden py-2 space-y-2 top-full left-0 bg-white border border-gray-200 min-w-[200px] p-2">
-                            @foreach ($products as $key => $item)
-                                <li>
-                                    <a href="{{ route('product.details', $item['id']) }}"
-                                        class="pl-3 flex items-center px-2 py-1.5 text-body rounded-base transition-all duration-300 hover:underline underline-offset-4 decoration-2">{{ $item['name'] }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
-                    </li>
 
                     <li>
-                        <button>iPad</button>
+                        <button>Mac</button>
                     </li>
 
                     <li>
@@ -94,7 +80,7 @@
                     </li>
 
                     <li>
-                        <button>Watch</button>
+                        <button>iPad</button>
                     </li>
 
                     <li>
@@ -102,7 +88,7 @@
                     </li>
 
                     <li>
-                        <button>Aksesori</button>
+                        <button>Aksesoris</button>
                     </li>
 
                     <li>
@@ -134,7 +120,9 @@
         </div>
     </div>
 
-    @yield('content')
+    <div class="mb-8">
+        @yield('content')
+    </div>
 
     <!-- script -->
     <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>

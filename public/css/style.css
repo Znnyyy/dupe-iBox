@@ -40,7 +40,7 @@
 }
 
 /* login/signup */
-form {
+#form {
     width: 430px;
 }
 
@@ -58,4 +58,30 @@ form {
 .py-13 {
     padding-top: 3.15rem;
     padding-bottom: 3.15rem;
+}
+
+.radio-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* Styling border saat terpilih */
+.radio-card input[type="radio"]:checked+.radio-label {
+    border-color: #0071E3;
+    border-width: 2px;
+    background-color: #e6f7ff;
+    /* light blue background */
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    border: 1px solid #d1d5db;
+    /* gray-300 */
+    padding: 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
 }

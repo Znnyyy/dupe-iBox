@@ -14,10 +14,9 @@ return new class extends Migration
         Schema::create('check_outs', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
-            $table->foreignId('specification_id')->constrained('specifications');
-            $table->foreignId('promo_id')->constrained('promos');
-            $table->integer( 'quantity');
-            $table->enum('method', ['bank_transfers', 'virtual_account', 'credit', 'e_wallet']);
+            $table->foreignId('specification_id')->nullable()->constrained('specifications');
+            $table->foreignId('promo_id')->nullable()->constrained('promos');
+            $table->integer('quantity');
             $table->integer('total_price');
             $table->timestamps();
             $table->softDeletes();

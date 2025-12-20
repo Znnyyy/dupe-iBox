@@ -16,7 +16,7 @@ return new class extends Migration {
             $table->foreignId('product_id')->constrained('products');
             $table->integer('price');
             $table->json('color');
-            $table->json('capacity');
+            $table->json('capacity')->nullable();
             $table->timestamps();
             $table->softDeletes();
         });

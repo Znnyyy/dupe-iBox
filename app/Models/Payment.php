@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Payment extends Model
 {
     use SoftDeletes;
-    protected $fillable = ['check_out_id', 'paid_date', 'status'];
+    protected $fillable = ['check_out_id', 'paid_date', 'method', 'status'];
 
     public function checkOut()
     {

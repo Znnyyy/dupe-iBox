@@ -34,7 +34,7 @@
             </a>
             <ul class="space-y-2">
                 <li>
-                    <a href="#" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary">
+                    <a href="{{ route('admin.dashboard') }}" class="flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary">
                         <i class="bi bi-bar-chart-line" style="font-size: 1.25rem"></i>
                         <p class="ms-3">Dashboard</p>
                     </a>
@@ -54,7 +54,7 @@
                                     class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">Index</a>
                             </li>
                             <li>
-                                <a href="#"
+                                <a href="{{ route('admin.stores.create') }}"
                                     class="pl-10 flex items-center px-2 py-1.5 text-body rounded-base hover:bg-neutral-tertiary hover:text-fg-brand group">Add
                                     Store</a>
                             </li>

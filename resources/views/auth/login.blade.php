@@ -3,7 +3,7 @@
 @section('content')
     <div class="flex flex-col gap-10 items-center justify-start w-full py-13">
         <h1 class="text-[2.3rem] font-medium">Masuk</h1>
-        <form action="{{ route('auth') }}" method="POST" class="flex flex-col justify-center gap-10">
+        <form action="{{ route('auth') }}" method="POST" id="form" class="flex flex-col justify-center gap-10">
             @if (Session::get('success'))
                 <div id="alert-success"
                     class="flex items-start h-12 px-5 sm:items-center justify-between gap-3 mb-4 text-green-700 bg-green-100 border border-green-300 rounded-lg"

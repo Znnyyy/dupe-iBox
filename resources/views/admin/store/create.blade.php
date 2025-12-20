@@ -14,7 +14,7 @@
 
                     <div class="w-full">
                         <label for="name" class="block mb-2 text-sm font-medium text-gray-700">Nama Toko:</label>
-                        <input type="text" name="name" id="name" value="{{ old('name') }}" class="w-full bg-neutral-secondary-medium border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-3 py-2.5 shadow-xs placeholder:text-body
+                        <input type="text" name="name" id="name"class="w-full bg-neutral-secondary-medium border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-3 py-2.5 shadow-xs placeholder:text-body
                                 @error('name')border-red-500 @enderror"
                             placeholder="Masukkan Nama Toko (cth: iBox Plaza Indonesia)" />
                         @error('name')
@@ -26,7 +26,7 @@
                         <label for="location" class="block mb-2 text-sm font-medium text-gray-700">Lokasi Toko:</label>
                         <textarea name="location" id="location" rows="3" class="w-full bg-neutral-secondary-medium border text-heading text-sm rounded-base focus:ring-brand focus:border-brand block px-3 py-2.5 shadow-xs placeholder:text-body
                                 @error('location')border-red-500 @enderror"
-                            placeholder="Masukkan Alamat Lengkap Toko">{{ old('location') }}</textarea>
+                            placeholder="Masukkan Alamat Lengkap Toko"></textarea>
                         @error('location')
                             <small class="text-red-500 block mt-1">{{ $message }}</small>
                         @enderror

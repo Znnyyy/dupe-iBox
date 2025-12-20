@@ -11,6 +11,7 @@
             
             <form method="POST" action="{{ route('admin.products.update', ['id' => $products['id']]) }}" enctype="multipart/form-data" class="w-full">
                 @csrf
+                @method('PUT')
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     
                     <div class="w-full">

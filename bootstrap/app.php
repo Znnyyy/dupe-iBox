@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'isGuest' => \App\Http\Middleware\isGuest::class,
             'isAdmin' => \App\Http\Middleware\isAdmin::class,
             'isStaff' => \App\Http\Middleware\isStaff::class,
+            'isUser' => \App\Http\Middleware\isStaff::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

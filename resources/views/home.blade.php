@@ -76,10 +76,10 @@
         </div>
         <!-- Slider indicators -->
         <div class="absolute z-30 bottom-[25px] right-172 -translate-x-1/2 translate-y-[12.5px] md:translate-y-6
-         flex items-center justify-center gap-3.5 md:gap-4
-         bg-white shadow-lg
-         px-[39px] h-[25px] rounded-full
-         md:px-6 md:h-12 md:rounded-4xl">
+             flex items-center justify-center gap-3.5 md:gap-4
+             bg-white shadow-lg
+             px-[39px] h-[25px] rounded-full
+             md:px-6 md:h-12 md:rounded-4xl">
             <button type="button" class="w-3 h-3 rounded-base" aria-current="true" aria-label="Slide 1"
                 data-carousel-slide-to="0"></button>
             <button type="button" class="w-3 h-3 rounded-base" aria-current="false" aria-label="Slide 2"
@@ -93,7 +93,77 @@
         </div>
     </div>
 
+    <div class="mx-auto mt-9 max-w-[1220px]">
+        <div class="flex flex-col gap-5">
+            <div>
+                <h1 class="text-[32px] font-medium">Produk terbaru Apple.</h1>
+            </div>
 
+            <div class="flex flex-row gap-5">
+                @foreach ($products as $item)
+                    <a href="{{ route('product.details', $item['id']) }}"
+                        class="block max-w-sm rounded-2xl shadow-md bg-white">
+                        <div class="py-5 px-9 relative">
+                            <div class="flex justify-center items-center h-48">
+                                <img src="{{ asset('storage/' . $item['image']) }}"
+                                    alt="{{ $item['name'] }}" class="object-contain max-h-full max-w-full">
+                            </div>
 
+                            <div class="pt-4 text-center">
+                                <p class="text-2xl font-bold text-gray-900 mb-1">{{ $item['name'] }}</p>
 
+                                <p class="text-sm text-gray-500 mt-2">Cek Harga Sekarang</p>
+                            </div>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    </div>
+
+        <footer class="mt-20">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+
+                <div class="col-span-2 md:col-span-1">
+                    <h3 class="text-xl font-bold mb-3">iBox</h3>
+                    <p class="text-sm text-gray-400">
+                        Official Apple Premium Reseller. Kunjungi toko kami atau beli secara online.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Layanan Pelanggan</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Hubungi Kami</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">FAQ</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Garansi &
+                                Pengembalian</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Cara Belanja</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-3">Tentang iBox</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Tentang Kami</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Lokasi Toko</a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Karir</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition duration-200">Syarat &
+                                Ketentuan</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-700 mt-8 pt-6">
+                <p class="text-center text-sm text-gray-400">
+                    &copy; 2025 iBox. All rights reserved. Powered by Erajaya Group.
+                </p>
+            </div>
+        </div>
+    </footer>
 @endsection

@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('checkout_id')->constrained('check_outs');
             $table->date('paid_date')->nullable();
+            $table->enum('method', ['bank_transfers', 'virtual_account', 'credit', 'e_wallet']);
             $table->enum('status', ['paid-off', 'process']);
             $table->timestamps();
             $table->softDeletes();

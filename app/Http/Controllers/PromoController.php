@@ -70,24 +70,53 @@ class PromoController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Promo $promo)
+    public function edit($id)
     {
-        //
+        $promos = Promo::find($id);
+        return view('staff.promo.edit', compact('promos'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Promo $promo)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'promo_code' => 'required',
+            'type' => 'required',
+            'discount' => 'required'
+        ], [
+            'promo_code.required' => 'Kode Promo Wajib Diisi',
+            'type.required' => 'Wajib  Memilih Tipe Promo',
+            'discount.required' => 'Jumlah Diskon Wajib Diisi',
+        ]);
+
+        if ($request->type == 'percent' && $request->discount > 100) {
+            return redirect()->back()->withErrors(['discount' => 'Pastikan nilai diskon yang anda masukkan sesuai'])->withInput();
+        } elseif ($request->type == 'rupiah' && $request->discount < 500) {
+            return redirect()->back()->withErrors(['discount' => 'Pastikan nilai diskon yang anda masukkan sesuai'])->withInput();
+        }
+
+        $updateData = Promo::where('id', $id)->update([
+            'promo_code' => $request->promo_code,
+            'type' => $request->type,
+            'discount' => $request->discount,
+            'actived' => 1
+        ]);
+
+        if ($updateData) {
+            return redirect()->route('staff.promos.index')->with('success', 'Berhasil memperbarui data!');
+        } else {
+            return redirect()->back()->with('error', 'Gagal! silahkan coba lagi');
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Promo $promo)
+    public function destroy($id)
     {
-        //
+        Promo::where('id', $id)->delete();
+        return redirect()->route('staff.promos.index')->with('success', 'Berhasil menghapus data!');
     }
 }

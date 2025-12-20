@@ -10,13 +10,10 @@ class Specification extends Model
     use SoftDeletes;
     protected $fillable = ['store_id', 'product_id', 'price', 'color', 'capacity'];
 
-        protected function casts()
-    {
-        return [
-            'color' => 'array',
-            'capacity' => 'array'
-        ];
-    }
+        protected $casts = [
+        'color' => 'array',
+        'capacity' => 'array',
+    ];
 
     public function store()
     {

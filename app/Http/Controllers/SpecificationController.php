@@ -37,13 +37,10 @@ class SpecificationController extends Controller
      */
     public function store(Request $request)
     {
-        // 1. Validasi Data
         $request->validate([
             'store_id' => 'required',
             'product_id' => 'required',
             'price' => 'required|numeric',
-
-            // Memastikan input dinamis berupa array dan isinya tidak kosong
             'color.*' => 'required|string|max:100',
             'capacity.*' => 'required|string|max:100',
         ], [
@@ -55,31 +52,29 @@ class SpecificationController extends Controller
             'capacity.*.required' => 'Semua kolom Kapasitas wajib diisi.',
         ]);
 
-        $color = Specification::value('color');
-        $colorBefore = $color ?? [];
-        $meregeColor = array_merge($colorBefore, $request->color);
-        $newColor = array_unique($meregeColor);
-
-        $capacity = Specification::value('capacity');
-        $capacityBefore = $capacity ?? [];
-        $meregeCapacity = array_merge($capacityBefore, $request->capacity);
-        $newCapacity = array_unique($meregeCapacity);
-
-
-        $createData = Specification::updateOrCreate([
+        $key = [
             'store_id' => $request->store_id,
             'product_id' => $request->product_id,
-        ], [
-            'price' => $request->price,
-            'color' => $newColor,
-            'capacity' => $newCapacity
+        ];
 
+        $existingSpecification = Specification::where($key)->first();
+
+        $oldColors = $existingSpecification ? $existingSpecification->color : [];
+        $oldCapacities = $existingSpecification ? $existingSpecification->capacity : [];
+
+        $newColorData = array_unique(array_merge($oldColors, $request->color));
+        $newCapacityData = array_unique(array_merge($oldCapacities, $request->capacity));
+
+        $createData = Specification::updateOrCreate($key, [
+            'price' => $request->price,
+            'color' => $newColorData,
+            'capacity' => $newCapacityData
         ]);
 
         if ($createData) {
-            return redirect()->route('staff.specifications.index')->with('success', 'Specification Berhasil Ditambahkan');
+            return redirect()->route('staff.specifications.index')->with('success', 'Specification Berhasil Ditambahkan.');
         } else {
-            return redirect()->back()->with('error', 'Specification Gagal Ditambahkan');
+            return redirect()->back()->with('error', 'Specification Gagal Diperbarui.');
         }
     }
 
