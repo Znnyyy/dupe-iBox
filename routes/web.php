@@ -14,7 +14,7 @@ Route::get('/specific/detail/{id}', [ProductController::class, 'detail'])->name(
 
 Route::get('/auth/logout', [userController::class, 'logout'])->name('logout');
 
-Route::middleware('isUser')->prefix('/user')->name('user.')->group(function () {
+Route::middleware('isUser')->group(function(){    
 
     Route::get('/cart', [ProductController::class, 'showCart'])->name('cart.index');
     Route::post('/cart/add', [ProductController::class, 'addToCart'])->name('cart.add');
@@ -23,8 +23,11 @@ Route::middleware('isUser')->prefix('/user')->name('user.')->group(function () {
 
     Route::prefix('/checkouts')->name('checkouts.')->group(function () {
         Route::post('/', [CheckOutController::class, 'store'])->name('store');
-        Route::get('/{checkOutId}/order', [CheckOutController::class, 'orderPage'])->name('order');
-        Route::get('/{checkOutId}/summary', [CheckOutController::class, 'summaryPage'])->name('summary');
+        Route::get('/{coId}/order', [CheckOutController::class, 'orderPage'])->name('order');
+        Route::patch('/{coId}/order/status', [CheckOutController::class, 'updateStatusPayment'])->name('payment.status');
+        Route::get('/{coId}/order/proff', [CheckOutController::class, 'proffPage'])->name('proffPage');
+        Route::get('/{coId}/pdf', [CheckOutController::class, 'exportPdf'])->name('export_pdf');
+
     });
 });
 

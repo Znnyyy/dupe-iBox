@@ -164,7 +164,7 @@
         }
 
         function updateCartQuantity(itemId, action) {
-            const url = '{{ route('user.cart.update-quantity', ['itemId' => ':itemId']) }}'.replace(':itemId', itemId);
+            const url = '{{ route('cart.update-quantity', ['itemId' => ':itemId']) }}'.replace(':itemId', itemId);
             const quantityDisplay = document.getElementById(`quantity-display-${itemId}`);
             let currentQuantity = parseInt(quantityDisplay.innerText);
 
@@ -205,7 +205,7 @@
                 return;
             }
 
-            const url = '{{ route('user.cart.remove-item', ['itemId' => ':itemId']) }}'.replace(':itemId', itemId);
+            const url = '{{ route('cart.remove-item', ['itemId' => ':itemId']) }}'.replace(':itemId', itemId);
             const data = {
                 _token: '{{ csrf_token() }}'
             };
@@ -288,7 +288,7 @@
                 data: data,
                 success: function (response) {
                     let orderId = response.data.id;
-                    window.location.href = "{{ route('checkouts.order', ['checkOutId' => ':checkOutId']) }}".replace(':checkOutId', orderId);
+                    window.location.href = "{{ route('checkouts.order', ['coId' => ':coId']) }}".replace(':coId', orderId);
                 },
                 error: function (xhr, status, error) {
                     console.error("Gagal membuat Order:", xhr.responseText);

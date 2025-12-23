@@ -40,28 +40,33 @@
                     @foreach ($specifications as $key => $spec)
                         <tr class="hover:bg-gray-50">
                             <td class="px-6 py-4">{{ $key + 1 }}</td>
-                            <td class="px-6 py-4">{{ $spec['store']['name'] }}</td>
-                            <td class="px-6 py-4 font-semibold">{{ $spec['product']['name'] }}</td>
+                            <td class="px-6 py-4">{{ $spec['store']['name'] ?? 'N/A' }}</td>
+                            <td class="px-6 py-4 font-semibold">{{ $spec['product']['name'] ?? 'N/A' }}</td>
                             <td class="px-6 py-4">Rp. {{ number_format($spec['price'], 0, ',', '.') }}</td>
                             <td class="px-6 py-4">
                                 <ul>
-                                    @foreach ($spec['color'] as $color)
+                                    @forelse ($spec['color'] as $color)
                                         <li>{{ $color }}</li>
-                                    @endforeach
+                                    @empty
+                                        <li>N/A</li>
+                                    @endforelse
                                 </ul>
                             </td>
                             <td class="px-6 py-4">
                                 <ul>
-                                    @foreach ($spec['capacity'] as $capacity)
+                                    @forelse ($spec['capacity'] as $capacity)
                                         <li>{{ $capacity }}</li>
-                                    @endforeach
+                                    @empty
+                                        <li>N/A</li>
+                                    @endforelse
                                 </ul>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="inline-flex space-x-3 items-center">
-                                    <button title="Edit User" class="text-blue-600 text-lg hover:text-blue-800">
+                                    <a href="{{ route('staff.specifications.edit', ['id' => $spec['id']]) }}" title="Edit Store"
+                                        class="text-blue-600 text-lg hover:text-blue-800">
                                         <i class="bi bi-pencil"></i>
-                                    </button>
+                                    </a>
                                     <button title="Hapus User" class="text-red-600 text-lg hover:text-red-800">
                                         <i class="bi bi-trash"></i>
                                     </button>

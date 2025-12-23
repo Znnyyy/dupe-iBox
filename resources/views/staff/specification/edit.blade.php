@@ -7,7 +7,7 @@
     </div>
 
     <div class="border rounded-lg w-full p-6">
-        <form method="POST" action="{{ route('staff.specifications.update', ['id' => $specification-['id']]) }}" class="w-full">
+        <form method="POST" action="{{ route('staff.specifications.update', ['id' => $specification->id]) }}" class="w-full">
             @csrf
             @method('PUT')
 
@@ -18,8 +18,8 @@
                         <select id="store_id" name="store_id" class="block w-full px-3 py-2.5 border rounded-base">
                             <option value="" disabled>Pilih Toko</option>
                             @foreach ($stores as $store)
-                                <option value="{{ $store['id'] }}" {{ $specification['store_id'] == $store-['id'] ? 'selected' : '' }}>
-                                    {{ $store['name'] }}
+                                <option value="{{ $store->id }}" {{ $specification->store_id == $store->id ? 'selected' : '' }}>
+                                    {{ $store->name }}
                                 </option>
                             @endforeach
                         </select>
@@ -31,8 +31,8 @@
                         <select id="product_id" name="product_id" class="block w-full px-3 py-2.5 border rounded-base">
                             <option value="" disabled>Pilih Produk</option>
                             @foreach ($products as $product)
-                                <option value="{{ $product['id'] }}" {{ $specification['product_id'] == $product['id'] ? 'selected' : '' }}>
-                                    {{ $product['name'] }}
+                                <option value="{{ $product->id }}" {{ $specification->product_id == $product->id ? 'selected' : '' }}>
+                                    {{ $product->name }}
                                 </option>
                             @endforeach
                         </select>

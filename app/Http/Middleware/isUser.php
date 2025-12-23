@@ -19,6 +19,12 @@ class isUser
         if (Auth::check() && Auth::user()->role == 'user') {
             return $next($request);
         }
-        return redirect()->route('home');
+
+        if ($request->ajax() || $request->wantsJson()) {
+            session()->flash('error', 'Silahkan login terlebih dahulu!');
+            return response()->json(['error' => 'Unauthenticated'], 401);
+        }
+
+        return redirect()->route('login')->with('error', 'Silahkan login terlebih dahulu!');
     }
 }

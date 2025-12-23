@@ -85,3 +85,102 @@
     cursor: pointer;
     transition: all 0.2s;
 }
+
+.container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px;
+    border: 1px solid #e5e7eb;
+    position: relative;
+    text-align: center;
+}
+
+h2 {
+    color: #1f2937;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+/* Style Tiket */
+.ticket-box {
+    border: 2px dashed #e5e7eb;
+    border-radius: 15px;
+    padding: 20px;
+    position: relative;
+    background: #fff;
+    text-align: left;
+}
+
+.header-table {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.label {
+    display: block;
+    text-transform: uppercase;
+    font-size: 10px;
+    color: #9ca3af;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+}
+
+.value {
+    font-weight: bold;
+    color: #1f2937;
+    font-size: 14px;
+}
+
+.badge {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.divider {
+    border-top: 1px solid #f3f4f6;
+    margin: 15px 0;
+}
+
+.product-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #111827;
+    margin-bottom: 15px;
+}
+
+.footer-note {
+    margin-top: 30px;
+    color: #9ca3af;
+    font-size: 12px;
+    font-style: italic;
+}
+
+/* Efek Lubang Tiket */
+.circle-left,
+.circle-right {
+    position: absolute;
+    top: 50%;
+    width: 20px;
+    height: 20px;
+    background-color: #f9fafb;
+    /* sama dengan background body */
+    border-radius: 50%;
+    margin-top: -10px;
+}
+
+.circle-left {
+    left: -12px;
+    border-right: 1px solid #e5e7eb;
+}
+
+.circle-right {
+    right: -12px;
+    border-left: 1px solid #e5e7eb;
+}

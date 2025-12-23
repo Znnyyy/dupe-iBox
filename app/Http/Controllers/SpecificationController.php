@@ -6,6 +6,7 @@ use App\Models\Specification;
 use App\Models\Store;
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class SpecificationController extends Controller
 {
@@ -89,17 +90,49 @@ class SpecificationController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Specification $specification)
+    public function edit($id)
     {
-        //
+        $specification = Specification::find($id);
+        $stores = Store::all();
+        $products = Product::all();
+        return view('staff.specification.edit', compact('specification', 'stores', 'products'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Specification $specification)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'store_id' => 'required',
+            'product_id' => 'required',
+            'price' => 'required|numeric',
+            'color.*' => 'required|string|max:100',
+            'capacity.*' => 'required|string|max:100',
+        ], [
+            'store_id.required' => 'Toko Wajib Dipilih',
+            'product_id.required' => 'Produk Wajib Dipilih',
+            'price.required' => 'Harga Wajib Diisi',
+            'price.numeric' => 'Harga Wajib Berupa Angka',
+            'color.*.required' => 'Semua kolom Warna wajib diisi.',
+            'capacity.*.required' => 'Semua kolom Kapasitas wajib diisi.',
+        ]);
+
+        $specification = Specification::find($id);
+
+        $updateData = [
+            'store_id' => $request->store_id,
+            'product_id' => $request->product_id,
+            'price' => $request->price,
+            'color' => array_unique($request->color),
+            'capacity' => array_unique($request->capacity)
+        ];
+
+        if (Specification::where('id', $id)->update($updateData)) {
+            return redirect()->route('staff.specifications.index')->with('success', 'Specification Berhasil Diperbarui.');
+        } else {
+            return redirect()->back()->with('error', 'Specification Gagal Diperbarui.');
+        }
     }
 
     /**

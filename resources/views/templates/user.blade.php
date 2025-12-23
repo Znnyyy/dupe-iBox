@@ -11,7 +11,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link href="https://fonts.cdnfonts.com/css/sf-pro-display" rel="stylesheet">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+        integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -57,7 +58,7 @@
                     @endif
 
                     <div class="cart-wrapper">
-                        <a href="{{ route('user.cart.index') }}" class="cart-btn">
+                        <a href="{{ route('cart.index') }}" class="cart-btn">
                             <i class="bi bi-bag" style="font-size: 1.25rem"></i>
                         </a>
                         <div class="cart-panel">

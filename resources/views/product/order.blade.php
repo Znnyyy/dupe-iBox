@@ -24,61 +24,41 @@
                     <img src="{{ asset('image/logo.svg') }}" alt="">
                 </div>
             </div>
-            <h1 class="text-2xl font-bold">Ringkasan Pembayaran</h1>
+            <h1 class="text-lg text-red-600 font-extralight">*</h1>
         </header>
 
-        <div class="flex flex-col gap-8">
+        <div class="flex flex-col gap-5">
             @php
                 $subtotal = $subtotal ?? 0;
                 $discount = $discount ?? 0;
-                $total_amount = isset($order) && isset($order->total_amount) ? $order->total_amount : ($checkout->total_price ?? 0);
+                $total_amount = isset($order) && isset($order->total_amount) ? $order->total_amount : ($checkOut->total_price ?? 0);
             @endphp
 
             {{-- Bagian Kiri: Detail Pesanan --}}
-            <div class="border-b pb-6">
-                <h2 class="text-xl font-bold mb-4">Detail Pesanan #{{ $checkout->id }}</h2>
+            <div class="p-5 bg-gray-100 rounded-lg">
+                <h2 class="text-xl font-bold mb-4">Pesanan #{{ $checkOut->id }}</h2>
                 <p class="text-gray-600 mb-4">Pesanan Anda telah berhasil dibuat. <span class="text-red-500">Silakan
-                        selesaikan pembayaran.</span></p>
-
-                <div class="space-y-4">
-                    @foreach ($checkout->items ?? [] as $item)
-                        @php
-                            $product = $item->product;
-                            $itemSubtotal = $item->price * $item->quantity;
-                        @endphp
-                        <div class="flex items-center p-3 border rounded-lg bg-white">
-                            {{-- Ganti path asset sesuai struktur Anda --}}
-                            <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}"
-                                class="w-16 h-16 object-contain mr-4 rounded">
-                            <div class="grow">
-                                <p class="font-semibold text-base">{{ $product->name }}</p>
-                                <p class="text-xs text-gray-500">Qty: {{ $item->quantity }}</p>
-                            </div>
-                            <span class="text-base font-medium">
-                                Rp. {{ number_format($itemSubtotal, 0, ',', '.') }}
-                            </span>
-                        </div>
-                    @endforeach
-                </div>
+                        selesaikan pembayaran.</span>
+                </p>
             </div>
 
-            {{-- Bagian Kanan: Ringkasan Total Pembayaran --}}
-            <div class="bg-gray-100 p-6 rounded-lg">
-                <h2 class="text-2xl font-bold mb-4">Ringkasan Pembayaran</h2>
-
-                {{-- Total Akhir --}}
-                <div class="flex justify-between font text-lg border-b py-4 mt-4">
-                    <span>Total Pembayaran</span>
-                    <span>Rp.
-                        {{ number_format($totalPayment ?? ($checkout->total_price ?? 0), 0, ',', '.') }}</span>
+            <div class="border-t">
+                <div class="flex justify-between font text-lg py-4">
+                    <h2 class="text-2xl font-semibold mb-4">Total Pembayaran</h2>
+                    <h2 class="text-2xl font-semibold mb-4">Rp.
+                        {{ number_format($totalPayment ?? ($checkOut->total_price ?? 0), 0, ',', '.') }}
+                    </h2>
                 </div>
 
                 <div class="mt-6 text-center">
-                    {{-- Di sini Anda dapat menambahkan tombol Lanjut ke Pembayaran/Instruksi --}}
-                    <button
-                        class="bg-[#0071E3] text-white font-semibold py-3 px-10 rounded-full transition-colors duration-300 hover:bg-blue-700">
-                        Lihat Instruksi Pembayaran
-                    </button>
+                    <form action="{{ route('checkouts.payment.status', $checkOut->id) }}" method="POST">
+                        @method('PATCH')
+                        @csrf
+                        <button
+                            class="bg-[#0071E3] text-white font-semibold py-3 px-10 rounded-full transition-colors duration-300 hover:bg-blue-700">
+                            Bayar Sekarang
+                        </button>
+                    </form>
                 </div>
             </div>
 

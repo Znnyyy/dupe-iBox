@@ -43,9 +43,10 @@
                             
                             <td class="px-6 py-4">
                                 <div class="inline-flex space-x-3 items-center">
-                                    <button title="Edit Promo" class="text-blue-600 text-lg hover:text-blue-800">
+                                    <a href="{{ route('staff.promos.edit', ['id' => $item['id']]) }}" title="Edit Store"
+                                        class="text-blue-600 text-lg hover:text-blue-800">
                                         <i class="bi bi-pencil"></i>
-                                    </button>
+                                    </a>
                                     <button title="Hapus Promo" class="text-red-600 text-lg hover:text-red-800">
                                         <i class="bi bi-trash"></i>
                                     </button>

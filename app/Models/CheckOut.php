@@ -27,6 +27,6 @@ class CheckOut extends Model
 
     public function payment()
     {
-        return $this->hasOne(Payment::class);
+        return $this->hasOne(Payment::class, 'checkout_id');
     }
 }

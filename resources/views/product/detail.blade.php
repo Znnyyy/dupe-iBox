@@ -170,37 +170,42 @@
     }
 
     function addToCart() {
-        const specificationId = '{{ $specifications->id }}';
-        const quantity = currentQuantity;
-        
-        const cartData = {
-            specification_id: specificationId,
-            color_index: selectedColorIndex,
-            capacity_index: selectedCapacityIndex,
-            quantity: quantity,
-            _token: '{{ csrf_token() }}'
-        };
-        
-        fetch('{{ route('user.cart.add') }}', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
-            },
-            body: JSON.stringify(cartData)
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.success) {
-                window.location.href = '{{ route('user.cart.index') }}';
-            } else {
-                console.error('Gagal menambahkan produk.', data);
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-        });
-    }
+    const specificationId = '{{ $specifications->id }}';
+    const quantity = currentQuantity;
+    
+    const cartData = {
+        specification_id: specificationId,
+        color_index: selectedColorIndex,
+        capacity_index: selectedCapacityIndex,
+        quantity: quantity,
+        _token: '{{ csrf_token() }}'
+    };
+    
+    fetch('{{ route('cart.add') }}', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+            'X-Requested-With': 'XMLHttpRequest'
+        },
+        body: JSON.stringify(cartData)
+    })
+    .then(response => {
+        if (response.status === 401|| response.redirected) {
+            window.location.href = '{{ route('login') }}';
+            return;
+        }
+        return response.json();
+    })
+    .then(data => {
+        if (data && data.success) {
+            window.location.href = '{{ route('cart.index') }}';
+        }
+    })
+    .catch(error => {
+        window.location.href = '{{ route('login') }}';
+    });
+}
 
     function selectedColor(specificationId, colorIndex, el) {
         selectedColorIndex = colorIndex;

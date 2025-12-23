@@ -31,13 +31,13 @@ class ProductController extends Controller
     public function deactivate($id)
     {
         Product::where('id', $id)->update(['actived' => 0]);
-        return redirect()->route('admin.movies.index')->with('success', 'Berhasil menonaktifkan product');
+        return redirect()->route('admin.products.index')->with('success', 'Berhasil menonaktifkan product');
     }
 
     public function activate($id)
     {
         Product::where('id', $id)->update(['actived' => 1]);
-        return redirect()->route('admin.movies.index')->with('success', 'Berhasil mengaktifkan product');
+        return redirect()->route('admin.products.index')->with('success', 'Berhasil mengaktifkan product');
     }
 
     public function detail($id)

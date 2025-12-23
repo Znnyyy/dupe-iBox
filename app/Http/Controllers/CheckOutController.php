@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CheckOut;
 use App\Models\Promo;
 use App\Models\Payment;
+use Barryvdh\DomPDF\Facade\Pdf;
 use App\Enums\PaymentMethod;
 use Illuminate\Http\Request;
 
@@ -47,6 +48,8 @@ class CheckOutController extends Controller
 
         $createData = CheckOut::create([
             'user_id' => $request->input('user_id'),
+            'specification_id' => $request->specification_id,
+            'promo_id' => $request->input('promo_id', null),
             'quantity' => $totalQuantity > 0 ? $totalQuantity : 1,
             'total_price' => $request->input('total_price'),
             'date' => now(),
@@ -64,34 +67,29 @@ class CheckOutController extends Controller
 
     public function orderPage($coId)
     {
-        $checkout = CheckOut::where('id', $coId)->with(['specification.product', 'specification.store', 'user', 'promo'])->firstOrFail();
+        $checkOut = CheckOut::where('id', $coId)->with(['specification', 'specification.store', 'specification.product'])->first();
         $promos = Promo::where('actived', 1)->get();
-
-        // Use specification single item; price is checkout->total_price
-        $subtotal = $checkout->total_price ?? 0;
-
-        $discount = 0;
-        if ($checkout->promo) {
-            if ($checkout->promo->type === 'percent') {
-                $discount = $subtotal * ($checkout->promo->discount / 100);
-            } elseif ($checkout->promo->type === 'fixed') {
-                $discount = $checkout->promo->discount;
-            }
-            $discount = min($discount, $subtotal);
-        }
-
-        return view('product.order', compact('checkout', 'promos', 'subtotal', 'discount'));
+        return view('product.order', compact('checkOut', 'promos'));
     }
 
-    public function summaryPage($checkOutId)
+    public function updateStatusPayment(Request $request, $coId)
     {
-        $checkOut = CheckOut::where('id', $checkOutId)
-            ->with(['user', 'items.product', 'promo'])
-            ->firstOrFail();
+        $updateData = Payment::where('checkout_id', $coId)->update([
+            'status' => 'paid-off',
+            'paid_date' => now()
+        ]);
+        if ($updateData) {
+            CheckOut::where('id', $coId)->update(['actived' => 1]);
+        }
+        return redirect()->route('checkouts.proffPage', $coId);
+    }
 
-        $initialPrice = $checkOut->items->sum(function ($item) {
-            return $item->price * $item->quantity;
-        });
+    public function proffPage($coId)
+    {
+        $checkOut = CheckOut::findOrFail($coId)->load(['specification.store', 'specification.product', 'promo', 'payment']);
+
+        // Calculate initial price
+        $initialPrice = $checkOut->total_price ?? 0;
 
         $discount = 0;
         if ($checkOut->promo) {
@@ -105,12 +103,22 @@ class CheckOutController extends Controller
 
         $subtotal = $initialPrice;
 
-        return view('checkout_summary', compact('checkOut', 'subtotal', 'discount'));
+        return view('product.proff', compact('checkOut', 'subtotal', 'discount'));
+    }
+
+        public function exportPdf($coId)
+    {
+        $checkOut = CheckOut::where('id', $coId)->with(['specification', 'specification.store', 'specification.product', 'promo', 'payment'])->first()->toArray();
+        view()->share('checkOut', $checkOut);
+
+        $pdf = Pdf::loadView('product.export-pdf', $checkOut);
+        $fileName = 'Struk' . $checkOut['id'] . '.pdf';
+        return $pdf->download($fileName);
     }
 
     /**
      * Menyimpan metode pembayaran yang dipilih ke dalam CheckOut.
-     * Route: POST /checkout/{checkOutId}/pay
+     * Route: POST /checkout/{$coId}/pay
      */
 
     /**
